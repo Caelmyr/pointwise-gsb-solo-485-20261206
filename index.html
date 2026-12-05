@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cleat Line</title><link rel="stylesheet" href="rack.css"></head>
+<body>
+<header><div class="nav"><strong>Cleat Line</strong><div class="actions"><button id="save">Save shift</button><button id="reopen">Reopen shift</button><button id="export">Export shift</button><label class="button"><input id="open" type="file" accept=".json">Open shift file</label></div></div></header>
+<main>
+  <h1>Cleat line bench</h1>
+  <p class="intro">Two shifts share a rack. Pull copper or close a forward jaw. The shift with no legal pull loses.</p>
+  <div class="worktop">
+    <section id="primary" aria-labelledby="rack-title">
+      <div class="shead"><h2 id="rack-title">Original rack</h2><span id="rack-mark" class="mark"></span></div>
+      <div class="actions"><label>Rack <select id="rig" aria-label="Rack"></select></label><button id="mount">Mount rack</button><button id="read">Read next slot</button></div>
+      <p id="rack-note" class="note"></p>
+      <div id="slots" class="slots" aria-label="Current original slots"></div>
+      <div class="actions jaws"><label>Forward jaw <select id="jaw" aria-label="Forward jaw"></select></label><span id="chosen" class="note"></span><button id="pull" class="primary">Pull jaw</button></div>
+      <p id="verdict" class="verdict"></p>
+      <button id="seal">Seal first move</button>
+    </section>
+    <section aria-labelledby="tally-title" class="tally">
+      <h2 id="tally-title">Old stock tally</h2>
+      <div class="tallyline"><span>Copper</span><output id="copper"></output></div><div class="tallyline"><span>Steel</span><output id="steel"></output></div>
+      <canvas id="legacy" width="8" height="2" role="img" aria-label="Original count strip"></canvas>
+      <div class="actions"><button id="old">Export tally PNG</button><button id="slots-csv">Export slot readings</button></div>
+    </section>
+  </div>
+  <div class="worktop lower">
+    <section aria-labelledby="history-title"><h2 id="history-title">Shift ledger</h2>
+      <div class="table-wrap"><table><thead><tr><th>Move</th><th>Shift</th><th>Slot</th><th>Jaw</th><th>Taken</th><th>Span</th><th>Value</th></tr></thead><tbody id="moves"></tbody></table></div>
+      <button id="moves-csv">Export move ledger</button>
+    </section>
+    <section id="receiving" aria-labelledby="receiving-title">
+      <h2 id="receiving-title">Side rail check</h2><p id="part" class="note"></p>
+      <div class="actions"><label>Independent rail <select id="side" aria-label="Independent rail"></select></label><button id="fit">Fit side rail</button></div>
+      <div id="side-slots" class="slots side" aria-label="Side rail readings"></div>
+      <div class="actions"><button id="probe">Read next side slot</button><button id="issue">Issue receipt</button></div>
+      <p id="relay-note" class="note"></p><button id="receipt">Export receipt</button>
+    </section>
+  </div>
+  <p id="message" role="status"></p>
+</main><script type="module" src="src/app.mjs"></script>
+</body></html>
