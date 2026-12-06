@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cleat Line · Electric chuck order</title>
+<link rel="stylesheet" href="rack.css"><link rel="stylesheet" href="volt.css"></head>
+<body>
+<header class="volt-head"><div class="nav"><strong>Cleat Line · Electric order</strong>
+<div class="actions"><a class="button" href="index.html">Original bench</a>
+<button id="save">Save order</button><button id="reopen">Reopen order</button>
+<button id="export">Export order</button><label class="button"><input id="open" type="file" accept=".json">Open order file</label></div></div></header>
+<main>
+  <h1>Electric chuck work order</h1>
+  <p class="intro">Lake main rack plus Twin add rack. Two shifts alternate and may use either rack each pull.
+    C and CS jaws are free; every actual CSC pull costs one cell of the acting shift. The shift with no legal pull loses.</p>
+  <div class="worktop">
+    <section aria-labelledby="benches-title">
+      <h2 id="benches-title">Two live racks</h2>
+      <div class="balance">
+        <div class="cellbox copper"><h3>Copper shift cells (shared over both racks)</h3><output id="cu-cells">2</output><small>Triple jaw available while above 0</small></div>
+        <div class="cellbox slate"><h3>Slate shift cells (independent balance)</h3><output id="sl-cells">0</output><small>Free jaws stay legal at a 0 reading</small></div>
+      </div>
+      <p class="note"><span id="turn-flag" class="turnflag">Copper shift to play</span>
+        <span id="order-id" class="mark"></span></p>
+      <div class="rackgrid" id="racks"></div>
+      <p id="read-note" class="note"></p>
+      <div class="actions">
+        <button id="read-lake">Read next Lake slot</button>
+        <button id="read-twin">Read next Twin slot</button>
+      </div>
+    </section>
+    <section aria-labelledby="order-title">
+      <h2 id="order-title">Guarantee work order</h2>
+      <div class="caprow actions">
+        <label>Worst moves cap <input id="cap-m" type="number" min="0" step="1"></label>
+        <label>Copper cells cap <input id="cap-e" type="number" min="0" step="1"></label>
+        <button id="apply-cap">Tighten caps</button>
+      </div>
+      <p id="cap-note" class="note"></p>
+      <div id="outlook" class="verdict"></div>
+      <div id="advice-fast" class="advice"></div>
+      <div id="advice-spare" class="advice spare"></div>
+      <h2>Manual pull</h2>
+      <div class="actions">
+        <label>Rack <select id="pick-rack" aria-label="Rack"></select></label>
+        <label>Slot <select id="pick-slot" aria-label="Slot"></select></label>
+        <label>Jaw <select id="pick-jaw" aria-label="Jaw"></select></label>
+        <button id="pull" class="primary">Pull jaw</button>
+      </div>
+      <p id="manual-note" class="note"></p>
+    </section>
+  </div>
+  <div class="worktop lower">
+    <section aria-labelledby="ledger-title"><h2 id="ledger-title">Actual pull ledger</h2>
+      <div class="table-wrap"><table><thead><tr><th>Move</th><th>Shift</th><th>Rack</th><th>Slot</th><th>Jaw</th><th>Cell cost</th><th>Cu left</th><th>Sl left</th><th>Span</th></tr></thead>
+      <tbody id="moves"></tbody></table></div>
+      <div class="actions"><button id="slots-csv">Export slot readings</button><button id="moves-csv">Export pull ledger</button></div>
+    </section>
+    <section class="relay" aria-labelledby="relay-title">
+      <h2 id="relay-title">Receiving bench</h2>
+      <p class="note">Inherits the same sealed artifact after the real first pull and independently judges the Slate-to-move position.
+        Measure the reading available to Slate's triple jaw, trying 0 first then 1.</p>
+      <div class="actions probe-btns"><button id="inherit">Inherit sealed artifact</button>
+        <button id="probe-0" disabled>Measure reading 0</button><button id="probe-1" disabled>Measure reading 1</button></div>
+      <div id="relay-status" class="note">No artifact yet.</div>
+      <div id="relay-counter"></div>
+      <div class="actions"><button id="relay-csv" disabled>Export relay verdict</button></div>
+    </section>
+  </div>
+  <p id="message" role="status"></p>
+</main>
+<script type="module" src="src/volt/app.mjs"></script>
+</body></html>
