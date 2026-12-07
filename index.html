@@ -9,12 +9,28 @@
   <div class="worktop">
     <section id="primary" aria-labelledby="rack-title">
       <div class="shead"><h2 id="rack-title">Original rack</h2><span id="rack-mark" class="mark"></span></div>
-      <div class="actions"><label>Rack <select id="rig" aria-label="Rack"></select></label><button id="mount">Mount rack</button><button id="read">Read next slot</button></div>
+      <div class="actions"><label>Rack <select id="rig" aria-label="Rack"></select></label><button id="mount">Mount rack</button><button id="read">Read next slot</button><label>Mode <select id="mode" aria-label="Game mode"><option value="original">原规则 · 无合法手判负</option><option value="grab">三手夺钢 · 三拔计分夺章</option></select></label></div>
       <p id="rack-note" class="note"></p>
       <div id="slots" class="slots" aria-label="Current original slots"></div>
       <div class="actions jaws"><label>Forward jaw <select id="jaw" aria-label="Forward jaw"></select></label><span id="chosen" class="note"></span><button id="pull" class="primary">Pull jaw</button></div>
       <p id="verdict" class="verdict"></p>
       <button id="seal">Seal first move</button>
+      <section id="grab-panel" class="grab-panel" aria-labelledby="grab-title" hidden>
+        <div class="grab-head"><h2 id="grab-title">三手夺钢 · Three-Hand Steel Grab</h2><span id="grab-mark" class="mark">LK-81</span></div>
+        <p class="note grab-rules">铜班先手，全场最多三次真实拔扣（铜 → 石板 → 铜）。铜扣 C 每枚 2 分、钢扣 S 每枚 3 分，由实际拔下的一班得分；每枚实际拔下的 S 还给该班一枚钢章。下一班提前没有合法夹也立即结束；第三手后即使仍有合法夹也不再拔。终局按两班真实总分定胜负，同分和局——不再沿用旧的“轮到谁没手便负”。被拒绝的动作不改盘、分、章与班次。</p>
+        <div class="actions grab-config">
+          <button id="grab-enter" class="primary">进入三手夺钢（铜班先手）</button>
+          <label>最低领先 <input id="target-lead" class="num" type="number" min="0" max="20" step="1" value="3"> 分</label>
+          <label>至少钢章 <input id="target-steel" class="num" type="number" min="0" max="3" step="1" value="1"> 枚</label>
+          <button id="target-apply">设定要求并重算打法</button>
+          <button id="grab-restart" hidden>同架再开一局</button>
+        </div>
+        <p id="grab-entry-note" class="note"></p>
+        <div id="grab-score" class="grab-score" aria-live="polite"></div>
+        <p id="grab-detail" class="grab-detail" aria-live="polite"></p>
+        <div id="advisor" class="advisor"></div>
+        <div class="table-wrap grab-table-wrap"><table class="grab-ledger"><thead><tr><th>手</th><th>班次</th><th>原槽</th><th>夹头</th><th>本次C</th><th>本次S</th><th>得分</th><th>钢章</th><th>拔后盘</th><th>铜分</th><th>石分</th><th>铜章</th><th>石章</th></tr></thead><tbody id="grab-moves"></tbody></table></div>
+      </section>
     </section>
     <section aria-labelledby="tally-title" class="tally">
       <h2 id="tally-title">Old stock tally</h2>
